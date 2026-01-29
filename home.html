@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly Business</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{overflow-x:hidden;background:#000}
+
+/* ================= HEADER ================= */
+.main-header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px 60px;
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(6px);
+z-index:999;
+box-shadow:0 6px 20px rgba(0,0,0,.35);
+}
+body{
+padding-top:90px;
+}
+.about-img{
+width:420px;
+height:520px;
+object-fit:cover;
+border-radius:22px;
+position:relative;
+z-index:2;
+}
+
+.logo img{height:42px;}
+
+.nav-center{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+}
+
+.nav-center ul{display:flex;gap:35px;list-style:none;}
+.nav-center a{color:#fff;text-decoration:none;font-weight:500;}
+
+.btn-header{
+background:#ff1f1f;
+padding:12px 26px;
+color:white;
+border-radius:6px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* ===== DESKTOP DROPDOWN ===== */
+
+.has-drop{position:relative;}
+
+.desktop-drop{
+position:absolute;
+top:35px;
+left:0;
+background:#111;
+border-radius:6px;
+display:none;
+min-width:140px;
+overflow:hidden;
+}
+
+.desktop-drop a{
+display:block;
+padding:12px;
+}
+
+.desktop-drop a:hover{
+background:#ff1f1f;
+}
+
+.has-drop:hover .desktop-drop{
+display:block;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+height:100vh;
+position:relative;
+background-size:cover;
+background-position:center;
+transition:1s ease;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,rgba(0,0,0,.75) 45%, rgba(0,0,0,.45) 45%);
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.25);
+}
+
+.hero-content{
+position:absolute;
+top:50%;
+left:12%;
+transform:translateY(-50%);
+color:white;
+max-width:650px;
+z-index:2;
+}
+
+.hero-content h5{letter-spacing:2px;margin-bottom:15px;opacity:0;animation:slideDown 1s forwards;}
+.hero-content h1{font-size:64px;margin-bottom:20px;opacity:0;animation:slideDown 1.2s forwards;}
+.hero-content p{font-size:20px;margin-bottom:35px;opacity:0;animation:slideDown 1.4s forwards;}
+.hero-content a{
+background:#ff1f1f;
+padding:14px 30px;
+color:white;
+border-radius:5px;
+text-decoration:none;
+display:inline-block;
+opacity:0;
+animation:slideDown 1.6s forwards;
+}
+
+@keyframes slideDown{
+from{transform:translateY(-60px);opacity:0;}
+to{transform:translateY(0);opacity:1;}
+}
+
+/* ================= GUY ================= */
+
+.hero-guy{
+position:absolute;
+bottom:0;
+right:40px;
+height:85%;
+z-index:3;
+opacity:0;
+transform:translateX(150px);
+}
+
+.guy-animate{
+animation:guySlide 1s ease forwards;
+}
+
+@keyframes guySlide{
+from{opacity:0;transform:translateX(150px);}
+to{opacity:1;transform:translateX(0);}
+}
+
+/* ================= HAMBURGER ================= */
+
+.hamburger{
+display:none;
+flex-direction:column;
+gap:6px;
+cursor:pointer;
+}
+
+.hamburger span{
+width:26px;
+height:3px;
+background:white;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+.nav-center{display:none;}
+.btn-header{display:none;}
+.hamburger{display:flex;}
+.hero-guy{display:none;}
+.hero-content{left:6%;}
+.hero-content h1{font-size:42px;}
+}
+
+/* ================= MOBILE FULL MENU ================= */
+
+.mobile-menu{
+position:fixed;
+top:0;
+left:100%;
+width:100%;
+height:100vh;
+background:#0f0f1a;
+color:white;
+transition:.4s ease;
+z-index:999;
+padding:30px;
+display:flex;
+flex-direction:column;
+}
+
+.mobile-menu.active{left:0;}
+
+.menu-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.menu-header img{height:40px;}
+.menu-header span{font-size:26px;cursor:pointer;}
+
+.menu-links{list-style:none;}
+
+.menu-links li{
+padding:15px 0;
+border-bottom:1px solid #222;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:17px;
+cursor:pointer;
+}
+
+.arrow{
+background:#ff1f1f;
+padding:6px 10px;
+border-radius:4px;
+transition:.3s;
+}
+
+.submenu{
+display:none;
+padding-left:20px;
+font-size:16px;
+}
+
+.submenu p{
+padding:10px 0;
+color:#ccc;
+}
+
+.menu-contact{
+margin-top:auto;
+line-height:1.8;
+font-size:15px;
+}
+
+.menu-social{
+display:flex;
+gap:15px;
+font-size:20px;
+margin-top:15px;
+}
+.plus{
+margin-left:6px;
+cursor:pointer;
+font-weight:bold;
+color:white;
+}
+
+.desktop-drop{
+display:none;
+}
+/* ===== FIX MOBILE MENU LINKS ===== */
+
+.menu-links a{
+color:white;
+text-decoration:none;
+flex:1;
+}
+
+.menu-links li{
+gap:10px;
+}
+
+.submenu p{
+margin:0;
+}
+
+.submenu a{
+color:#ccc;
+text-decoration:none;
+}
+
+.submenu a:hover{
+color:#ff1f1f;
+}
+
+/* nice spacing */
+.submenu{
+padding:5px 0 15px 15px;
+}
+
+/* + button alignment */
+.arrow{
+display:flex;
+align-items:center;
+justify-content:center;
+min-width:28px;
+height:28px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+
+<div class="logo">
+<img src="logo.webp">
+</div>
+
+<nav class="nav-center">
+<ul>
+
+<li class="has-drop">
+<a href="404.html">Home</a>
+<span class="plus" onclick="toggleDesktop()">+</span>
+
+<div class="desktop-drop" id="desktopDrop">
+<a href="404.html">Home 2</a>
+</div>
+</li>
+
+
+<li><a href="404.html">About</a></li>
+<li><a href="404.html">Services</a></li>
+<li><a href="404.html">Pages</a></li>
+<li><a href="404.html">Blog</a></li>
+<li><a href="404.html">Contact</a></li>
+
+</ul>
+</nav>
+
+<a href="404.html" class="btn-header">Get Started</a>
+
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+</header>
+
+<section class="hero" id="hero">
+<div class="hero-content" id="heroText"></div>
+<img src="guy.webp" class="hero-guy" id="heroGuy">
+</section>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+
+<div class="menu-header">
+<img src="logo.webp">
+<span id="closeMenu">✕</span>
+</div>
+
+<ul class="menu-links">
+
+<li onclick="toggleHome()">
+<a href="404.html">Home</a> 
+<span class="arrow" id="homeArrow">+</span>
+</li>
+
+<div class="submenu" id="homeSub">
+<p><a href="404.html">Home 1</a></p>
+<p><a href="404.html">Home 2</a></p>
+</div>
+
+<li><a href="404.html">About</a></li>
+<li><a href="404.html">Services</a></li>
+<li><a href="404.html">Pages</a></li>
+<li><a href="404.html">Blog</a></li>
+<li><a href="404.html">Contact</a></li>
+
+</ul>
+
+</div>
+
+<script>
+
+const slides = [
+{ img:"1.webp", title:"Digital Solution Business Empowering Your Future", text:"We’re Best Consultant Agency In Market" },
+{ img:"2.webp", title:"Modern IT Consulting for Future-Ready Businesses", text:"Building Smart Business Growth" },
+{ img:"3.webp", title:"Business Strategy Experts for Sustainable Success", text:"We Turn Ideas Into Success" }
+];
+
+let i=0;
+const hero=document.getElementById("hero");
+const heroText=document.getElementById("heroText");
+const heroGuy=document.getElementById("heroGuy");
+
+function showSlide(){
+hero.style.backgroundImage=`url(${slides[i].img})`;
+heroText.innerHTML=`
+<h5>MODERN | BUSINESS | CONSULTANT</h5>
+<h1>${slides[i].title}</h1>
+<p>${slides[i].text}</p>
+<a href="404.html">DISCOVER MORE</a>
+`;
+heroGuy.classList.remove("guy-animate");
+void heroGuy.offsetWidth;
+heroGuy.classList.add("guy-animate");
+i++; if(i>=slides.length)i=0;
+}
+showSlide();
+setInterval(showSlide,2000);
+
+const hamburger=document.getElementById("hamburger");
+const mobileMenu=document.getElementById("mobileMenu");
+const closeMenu=document.getElementById("closeMenu");
+
+hamburger.onclick=()=>mobileMenu.classList.add("active");
+closeMenu.onclick=()=>mobileMenu.classList.remove("active");
+
+function toggleHome(){
+const sub=document.getElementById("homeSub");
+const arrow=document.getElementById("homeArrow");
+if(sub.style.display==="block"){
+sub.style.display="none";
+arrow.style.transform="rotate(0deg)";
+}else{
+sub.style.display="block";
+arrow.style.transform="rotate(90deg)";
+}
+}
+</script>
+<script>
+function toggleDesktop(){
+const drop = document.getElementById("desktopDrop");
+
+if(drop.style.display === "block"){
+drop.style.display = "none";
+}else{
+drop.style.display = "block";
+}
+}
+</script>
+<section class="services-section">
+  <h2 class="service-title">Our Services</h2>
+</section>
+
+
+<div class="services">
+
+<div class="service-card">
+<span class="fill"></span>
+<div class="content">
+<div class="icon">💼</div>
+<h3>Consultancy</h3>
+<p>Smart business guidance</p>
+</div>
+</div>
+
+<div class="service-card">
+<span class="fill"></span>
+<div class="content">
+<div class="icon">💻</div>
+<h3>IT Solutions</h3>
+<p>Modern technology services</p>
+</div>
+</div>
+
+<div class="service-card">
+<span class="fill"></span>
+<div class="content">
+<div class="icon">🔐</div>
+<h3>Security</h3>
+<p>Protect your systems</p>
+</div>
+</div>
+
+<div class="service-card">
+<span class="fill"></span>
+<div class="content">
+<div class="icon">☁️</div>
+<h3>Cloud</h3>
+<p>Fast & scalable services</p>
+</div>
+</div>
+
+<div class="service-card">
+<span class="fill"></span>
+<div class="content">
+<div class="icon">📊</div>
+<h3>Analytics</h3>
+<p>Data-driven growth</p>
+</div>
+</div>
+
+<div class="service-card">
+<span class="fill"></span>
+<div class="content">
+<div class="icon">🧠</div>
+<h3>AI Solutions</h3>
+<p>Smart automation</p>
+</div>
+</div>
+
+<div class="service-card">
+<span class="fill"></span>
+<div class="content">
+<div class="icon">🗄️</div>
+<h3>Backup</h3>
+<p>Secure data storage</p>
+</div>
+</div>
+
+<div class="service-card">
+<span class="fill"></span>
+<div class="content">
+<div class="icon">🌐</div>
+<h3>Web Services</h3>
+<p>Online growth tools</p>
+</div>
+</div>
+
+</div>
+</section>
+<style>
+    .service-title{
+text-align:center;
+font-size:48px;
+color:white;
+margin-bottom:60px;
+letter-spacing:1px;
+}
+.service-title::after{
+content:"";
+width:80px;
+height:4px;
+background:#ff1f1f;
+display:block;
+margin:15px auto 0;
+border-radius:2px;
+}
+.services-section{
+height:250px;   /* controls vertical space */
+display:flex;
+align-items:center;
+justify-content:center;
+background:#000;
+}
+
+.service-title{
+font-size:48px;
+color:white;
+letter-spacing:1px;
+text-align:center;
+}
+
+.service-title::after{
+content:"";
+width:80px;
+height:4px;
+background:#ff1f1f;
+display:block;
+margin:15px auto 0;
+border-radius:2px;
+}
+
+    .services{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+padding:80px;
+background:#111;
+}
+
+/* responsive fallback */
+@media(max-width:1000px){
+.services{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:600px){
+.services{
+grid-template-columns:1fr;
+}
+}
+
+    .service-card{
+position:relative;
+width:260px;
+background:#fff;
+border-radius:18px;
+padding:50px 30px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+
+.service-card .fill{
+position:absolute;
+left:0;
+bottom:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(180deg,#ff1f1f,#c40000);
+transition:.4s ease;
+z-index:0;
+}
+
+.service-card:hover .fill{
+bottom:0;
+}
+
+.service-card .content{
+position:relative;
+z-index:1;
+transition:.3s;
+}
+
+.service-card:hover h3,
+.service-card:hover p{
+color:white;
+}
+
+.service-card:hover img{
+filter:brightness(0) invert(1);
+}
+
+</style>
+
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+/* ================= ABOUT SECTION ================= */
+
+.about-section{
+display:flex;
+align-items:center;
+gap:90px;
+padding:120px;
+background:#000000;
+overflow:hidden;
+}
+
+/* LEFT SIDE IMAGE */
+
+.about-left{
+position:relative;
+animation:slideImg 1.2s ease forwards;
+opacity:0;
+}
+
+@keyframes slideImg{
+from{transform:translateX(-140px);opacity:0;}
+to{transform:translateX(0);opacity:1;}
+}
+
+.about-img{
+width:420px;
+border-radius:22px;
+z-index:2;
+position:relative;
+}
+
+/* SIDE BARS */
+
+.red-bar{
+position:absolute;
+left:-25px;
+top:20px;
+width:16px;
+height:120px;
+background:#ff1f1f;
+border-radius:8px;
+}
+
+.dark-bar{
+position:absolute;
+left:-25px;
+top:160px;
+width:16px;
+height:120px;
+background:#000000;
+border-radius:8px;
+}
+
+/* EXPERIENCE BOX */
+
+.exp-box{
+position:absolute;
+bottom:-40px;
+left:-20px;
+background:#1c1c28;
+color:white;
+padding:30px 36px;
+border-radius:18px;
+}
+
+.exp-box h2{
+font-size:52px;
+font-weight:800;
+}
+
+.exp-box p{
+font-size:16px;
+line-height:1.4;
+}
+
+/* RIGHT CONTENT */
+
+.about-right{
+max-width:560px;
+animation:fadeText 1.6s ease forwards;
+opacity:0;
+}
+
+@keyframes fadeText{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.about-right h6{
+color:#ff1f1f;
+font-size:14px;
+letter-spacing:1px;
+margin-bottom:12px;
+font-weight:700;
+}
+
+.about-right h6 span{
+display:inline-block;
+width:45px;
+height:2px;
+background:#ff1f1f;
+margin-left:12px;
+}
+
+.about-right h2{
+font-size:64px;     /* BIG LIKE IMAGE */
+font-weight:800;
+line-height:1.1;
+margin-bottom:25px;
+color:#fc2424;
+}
+
+.about-right p{
+color:#ffffff;
+line-height:1.7;
+font-size:16px;
+margin-bottom:28px;
+}
+
+.features div{
+margin-bottom:14px;
+font-weight:600;
+font-size:16px;
+}
+
+/* BUTTONS */
+
+.about-btns{
+margin-top:35px;
+display:flex;
+align-items:center;
+gap:30px;
+}
+
+.about-btns button{
+background:#ff1f1f;
+color:white;
+border:none;
+padding:14px 34px;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+font-size:15px;
+}
+
+.about-btns span{
+font-weight:600;
+color:#ffffff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+.about-section{
+flex-direction:column;
+padding:70px 30px;
+gap:60px;
+}
+
+.about-img{
+width:100%;
+}
+
+.about-right h2{
+font-size:38px;
+text-align:center;
+}
+
+.about-right{
+text-align:center;
+}
+
+.about-btns{
+justify-content:center;
+flex-wrap:wrap;
+}
+}
+.about-section{
+display:flex;
+align-items:center;
+justify-content:center;   /* CENTER horizontally */
+gap:90px;
+padding:120px 40px;
+background:#000000;
+overflow:hidden;
+max-width:1200px;         /* nice website width */
+margin:auto;             /* centers whole section */
+}
+@media(max-width:900px){
+.about-section{
+flex-direction:column;
+padding:70px 25px;
+gap:60px;
+}
+}
+
+</style>
+</head>
+
+<section class="logo-slider">
+
+<div class="logo-track">
+
+<img src="mob.webp">
+<img src="software.webp">
+<img src="ecom.webp">
+<img src="13.webp">
+<img src="14.webp">
+<img src="d.webp">
+
+<!-- duplicate for infinite effect -->
+
+<img src="mob.webp">
+<img src="software.webp">
+<img src="ecom.webp">
+<img src="13.webp">
+<img src="14.webp">
+<img src="d.webp">
+
+</div>
+
+</section>
+<style>
+    .logo-slider{
+background:#7f1f1f;
+padding:60px 0;
+overflow:hidden;
+}
+
+.logo-track{
+display:flex;
+align-items:center;
+gap:80px;
+width:max-content;
+animation:scrollLogos 18s linear infinite;
+}
+
+.logo-track img{
+height:55px;
+opacity:.6;
+transition:.3s;
+}
+
+.logo-track img:hover{
+opacity:1;
+transform:scale(1.1);
+}
+
+@keyframes scrollLogos{
+from{
+transform:translateX(0);
+}
+to{
+transform:translateX(-50%);
+}
+}
+
+</style>
+<section class="about-section">
+
+  <div class="about-left">
+    <span class="red-bar"></span>
+    <span class="dark-bar"></span>
+
+    <img src="3.webp" class="about-img">
+
+    <div class="exp-box">
+      <h2>10</h2>
+      <p>Years of<br>Experience</p>
+    </div>
+  </div>
+
+  <div class="about-right">
+
+    <h6>Get To Know Us <span></span></h6>
+
+    <h2>Take Your Business<br>To The Next Level</h2>
+
+    <p>
+      There are many variations of passages of Lorem Ipsum available,
+      but the majority have suffered alteration.
+    </p>
+
+    <div class="features">
+      <div>✔ Solution for small & large businesses</div>
+      <div>✔ It has survived five centuries</div>
+    </div>
+
+    <div class="about-btns">
+      <button>Discover More</button>
+      <span>📞 +92 (8800) 6780</span>
+    </div>
+
+  </div>
+
+</section>
+<section class="best-services">
+
+<h6 class="mini-title">What We Do</h6>
+<h2 class="big-title">Our Best Services</h2>
+
+<div class="service-wrap">
+
+<div class="service-image">
+<img src="4.webp">
+</div>
+
+<div class="service-grid">
+
+<div class="service-box">
+<div class="icon">📈</div>
+<h3>Product Development</h3>
+<p>Lorem ipsum is simply sit of free text dolor.</p>
+</div>
+
+<div class="service-box">
+<div class="icon">📝</div>
+<h3>Content Management</h3>
+<p>Lorem ipsum is simply sit of free text dolor.</p>
+</div>
+
+<div class="service-box">
+<div class="icon">💰</div>
+<h3>Wealth Management</h3>
+<p>Lorem ipsum is simply sit of free text dolor.</p>
+</div>
+
+<div class="service-box">
+<div class="icon">📊</div>
+<h3>Finance Consulting</h3>
+<p>Lorem ipsum is simply sit of free text dolor.</p>
+</div>
+
+<div class="service-box">
+<div class="icon">📉</div>
+<h3>Data Analysis</h3>
+<p>Lorem ipsum is simply sit of free text dolor.</p>
+</div>
+
+<div class="service-box">
+<div class="icon">🛡️</div>
+<h3>Firewall Advance</h3>
+<p>Lorem ipsum is simply sit of free text dolor.</p>
+</div>
+
+</div>
+</div>
+</section>
+<style>
+    .best-services{
+padding:120px 80px;
+background:#7f1f1f;
+text-align:center;
+}
+
+.mini-title{
+color:#ff1f1f;
+font-size:14px;
+letter-spacing:1px;
+font-weight:700;
+}
+
+.big-title{
+font-size:52px;
+margin:15px 0 70px;
+color:#ffffff;
+font-weight:800;
+}
+
+.service-wrap{
+display:flex;
+gap:80px;
+align-items:center;
+justify-content:center;
+}
+
+/* LEFT IMAGE */
+
+.service-image img{
+width:460px;
+border-radius:22px;
+object-fit:cover;
+animation:fadeLeft 1.2s ease forwards;
+}
+
+@keyframes fadeLeft{
+from{opacity:0;transform:translateX(-120px);}
+to{opacity:1;transform:translateX(0);}
+}
+
+/* RIGHT GRID */
+
+.service-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:35px;
+}
+
+/* SERVICE CARD */
+
+.service-box{
+background:#fff;
+padding:35px;
+border-radius:16px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+text-align:left;
+cursor:pointer;
+transition:.4s ease;
+animation:fadeUp 1.3s ease forwards;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(60px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.service-box:hover{
+transform:translateY(-12px);
+box-shadow:0 20px 60px rgba(255,31,31,.25);
+}
+
+.icon{
+font-size:36px;
+margin-bottom:15px;
+}
+
+.service-box h3{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.service-box p{
+color:#000000;
+line-height:1.6;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+.service-wrap{
+flex-direction:column;
+}
+
+.service-image img{
+width:100%;
+}
+
+.service-grid{
+grid-template-columns:1fr;
+}
+
+.big-title{
+font-size:38px;
+}
+}
+
+</style>
+
+<section class="agency-section">
+
+<div class="agency-left">
+<span class="tag">What Services Provide</span>
+<h2>We Make Bright Your IT Agency</h2>
+
+<p>
+Excepteur sint occaecat cupidatat non proident, sunt in culpa officia serunt mollit anim id est laborum.
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem.
+</p>
+
+<p>
+Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur.
+</p>
+
+<div class="mini-boxes">
+<div class="mini">📊<span>Tax Strategy</span></div>
+<div class="mini">⚙️<span>System Developer</span></div>
+<div class="mini">📢<span>Media Marketing</span></div>
+</div>
+</div>
+
+<div class="agency-right">
+
+<div class="service light">
+<div class="icon">🛡️</div>
+<h4>Cyber Security</h4>
+<p>Lorem is simply text of the printing.</p>
+</div>
+
+<div class="service dark">
+<div class="icon">⚙️</div>
+<h4>Web Development</h4>
+<p>Lorem is simply text of the printing.</p>
+</div>
+
+<div class="service dark">
+<div class="icon">🎯</div>
+<h4>UX/UI Strategy</h4>
+<p>Lorem is simply text of the printing.</p>
+</div>
+
+<div class="service light">
+<div class="icon">📦</div>
+<h4>Product Engineering</h4>
+<p>Lorem is simply text of the printing.</p>
+</div>
+
+</div>
+</section>
+<style>
+    .agency-section{
+display:flex;
+gap:90px;
+padding:120px;
+background:#110a0a;
+align-items:flex-start;
+}
+
+/* LEFT */
+
+.agency-left{
+max-width:500px;
+}
+
+.tag{
+color:#f9f9f9;
+font-size:14px;
+font-weight:600;
+}
+
+.agency-left h2{
+font-size:54px;
+font-weight:800;
+line-height:1.15;
+margin:18px 0 25px;
+color:#f40606;
+}
+
+.agency-left p{
+color:#ffffff;
+line-height:1.8;
+margin-bottom:18px;
+}
+
+/* MINI BOXES */
+
+.mini-boxes{
+display:flex;
+gap:22px;
+margin-top:40px;
+}
+
+.mini{
+background:#fff;
+padding:26px 22px;
+border-radius:14px;
+box-shadow:0 12px 32px rgba(0,0,0,.08);
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+font-weight:600;
+min-width:135px;
+}
+
+/* RIGHT GRID */
+
+.agency-right{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:35px;
+}
+
+/* BIG SERVICE CARDS */
+
+.service{
+padding:42px;
+border-radius:18px;
+}
+
+.service.light{
+background:#fff;
+box-shadow:0 14px 38px rgba(0,0,0,.08);
+}
+
+.service.dark{
+background:linear-gradient(135deg,#161625,#0b0b14);
+color:white;
+}
+
+.service h4{
+margin:15px 0 10px;
+font-size:20px;
+}
+
+.service p{
+opacity:.75;
+line-height:1.6;
+}
+
+/* ICON */
+
+.icon{
+font-size:38px;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+.agency-section{
+flex-direction:column;
+padding:70px 30px;
+}
+
+.agency-right{
+grid-template-columns:1fr;
+}
+
+.mini-boxes{
+flex-wrap:wrap;
+}
+
+.agency-left h2{
+font-size:40px;
+}
+}
+/* ===== TEXT ANIMATION ===== */
+
+.agency-left{
+animation:textFade 1.2s ease forwards;
+opacity:0;
+}
+
+@keyframes textFade{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== BIG CARDS DROP FROM TOP ===== */
+
+.service{
+animation:cardDrop 1.3s ease forwards;
+opacity:0;
+}
+
+.service:nth-child(1){animation-delay:.2s;}
+.service:nth-child(2){animation-delay:.4s;}
+.service:nth-child(3){animation-delay:.6s;}
+.service:nth-child(4){animation-delay:.8s;}
+
+@keyframes cardDrop{
+from{opacity:0;transform:translateY(-80px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== MINI BOXES RISE FROM BOTTOM ===== */
+
+.mini{
+animation:miniUp 1.2s ease forwards;
+opacity:0;
+}
+
+.mini:nth-child(1){animation-delay:.4s;}
+.mini:nth-child(2){animation-delay:.6s;}
+.mini:nth-child(3){animation-delay:.8s;}
+
+@keyframes miniUp{
+from{opacity:0;transform:translateY(80px);}
+to{opacity:1;transform:translateY(0);}
+}
+.service, .mini, .agency-left{
+animation-fill-mode:both;
+}
+
+</style>
+<section class="testimonial-area">
+
+<div class="test-left">
+<span class="mini-title">Testimonial</span>
+<h2>Our Sweet Client Say</h2>
+
+<div class="big-quote">“</div>
+
+<p>
+Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, providing us with exceptional service and reliable solutions.</p>
+
+<div class="user">
+<img src="21.webp">
+<div>
+<strong>Mhon Smith</strong>
+<span>UI Designer</span>
+</div>
+</div>
+</div>
+
+<div class="orbit-box">
+
+<div class="circle big"></div>
+<div class="circle mid"></div>
+<div class="circle small"></div>
+
+<img class="center-img" src="26.webp">
+
+<img class="orbit o1" src="21.webp">
+<img class="orbit o2" src="22.webp">
+<img class="orbit o3" src="23.webp">
+<img class="orbit o4" src="24.webp">
+<img class="orbit o5" src="25.webp">
+<img class="orbit o6" src="26.webp">
+</div>
+</section>
+<style>
+    .testimonial-area{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:120px;
+background:#713939;
+overflow:hidden;
+}
+
+/* LEFT */
+
+.test-left{
+max-width:500px;
+}
+
+.mini-title{
+color:#ff1f1f;
+font-size:14px;
+font-weight:600;
+}
+
+.test-left h2{
+font-size:52px;
+font-weight:800;
+margin:18px 0 30px;
+}
+
+.big-quote{
+font-size:90px;
+color:#ff1f1f;
+margin-bottom:10px;
+}
+
+.test-left p{
+color:#ffffff;
+line-height:1.8;
+margin-bottom:40px;
+}
+
+.user{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.user img{
+width:55px;
+height:55px;
+border-radius:50%;
+}
+
+.user span{
+color:#ff1f1f;
+font-size:14px;
+}
+
+/* ORBIT SYSTEM */
+
+.orbit-box{
+position:relative;
+width:460px;
+height:460px;
+}
+
+/* CIRCLES */
+
+.circle{
+position:absolute;
+border:1px solid #ddd;
+border-radius:50%;
+opacity:.6;
+animation:pulse 6s infinite ease-in-out;
+}
+
+.big{width:460px;height:460px;}
+.mid{width:330px;height:330px;top:65px;left:65px;}
+.small{width:200px;height:200px;top:130px;left:130px;}
+
+@keyframes pulse{
+0%,100%{opacity:.4;}
+50%{opacity:.9;}
+}
+
+/* CENTER IMAGE */
+
+.center-img{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:130px;
+height:130px;
+border-radius:50%;
+border:6px solid white;
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+z-index:3;
+}
+
+/* ORBIT IMAGES */
+
+.orbit{
+position:absolute;
+width:70px;
+height:70px;
+border-radius:50%;
+border:4px solid white;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+/* POSITIONS (MATCH DESIGN) */
+
+.o1{top:-10px;left:50%;transform:translateX(-50%);}
+.o2{top:90px;right:-10px;}
+.o3{bottom:90px;right:-10px;}
+.o4{bottom:-10px;left:50%;transform:translateX(-50%);}
+.o5{top:90px;left:-10px;}
+.o6{bottom:90px;left:-10px;}
+
+/* MOBILE */
+
+@media(max-width:900px){
+.testimonial-area{
+flex-direction:column;
+gap:80px;
+padding:70px 25px;
+}
+
+.orbit-box{
+width:320px;
+height:320px;
+}
+
+.big{width:320px;height:320px;}
+.mid{width:230px;height:230px;top:45px;left:45px;}
+.small{width:140px;height:140px;top:90px;left:90px;}
+
+.center-img{
+width:90px;
+height:90px;
+}
+}
+
+</style>
+</body>
+</html>
+<footer class="neo-footer">
+
+<!-- NEWSLETTER FLOAT -->
+
+<div class="neo-newsletter">
+  <h2>Subscribe to Our Newsletter.</h2>
+
+  <div class="neo-form">
+    <input type="email" placeholder="Enter email">
+    <a href="404.html">Subscribe Now →</a>
+  </div>
+
+  <label>
+    <input type="checkbox">
+    Agree to our Terms & Condition?
+  </label>
+</div>
+
+<!-- FOOTER CONTENT -->
+
+<div class="neo-grid">
+
+<div class="neo-brand">
+<h3>STACKLY</h3>
+<p>
+Developing personalized customer journeys to increase
+satisfaction & loyalty of our expansion.
+</p>
+<p class="neo-award">🏆 18 Clutch Awards &nbsp;&nbsp; ⭐ 5 Awwwards</p>
+</div>
+
+<div>
+<h4>Services</h4>
+<a href="404.html">Home</a>
+<a href="404.html">Demos</a>
+<a href="404.html">Inner Pages</a>
+<a href="404.html">Features</a>
+<a href="404.html">Testimonials</a>
+</div>
+
+<div>
+<h4>Resources</h4>
+<a href="404.html">Contact us</a>
+<a href="404.html">Team Member</a>
+<a href="404.html">Recognitions</a>
+<a href="404.html">Careers</a>
+<a href="404.html">News</a>
+<a href="404.html">Feedback</a>
+</div>
+
+<div>
+<h4>Our Office</h4>
+<p>Stackly, Salem</p>
+<p>P: +91 70107 92745</p>
+<p>M: support@stackly.com</p>
+<p>Mon–Fri 10am–10pm</p>
+</div>
+
+</div>
+
+<div class="neo-bottom">
+<p>© 2025 Stackly All right reserved</p>
+<p>
+<a href="404.html">Privacy Policy</a> |
+<a href="404.html">Terms & Condition</a>
+</p>
+</div>
+
+</footer>
+<style>
+    .neo-footer{
+background:radial-gradient(circle at top,#6a1010,#030c0c);
+color:#cfe2e2;
+padding:190px 90px 45px;
+position:relative;
+font-family:Arial;
+}
+
+/* NEWSLETTER */
+
+.neo-newsletter{
+position:absolute;
+top:-120px;
+left:50%;
+transform:translateX(-50%);
+width:88%;
+background:#482e2e;
+border-radius:22px;
+padding:55px;
+box-shadow:0 40px 90px rgba(0,0,0,.6);
+}
+
+.neo-newsletter h2{
+color:white;
+font-size:36px;
+margin-bottom:28px;
+}
+
+.neo-form{
+display:flex;
+gap:18px;
+margin-bottom:18px;
+flex-wrap:wrap;
+}
+
+.neo-form input{
+flex:1;
+background:#425f63;
+border:none;
+padding:18px 25px;
+border-radius:45px;
+color:white;
+outline:none;
+font-size:15px;
+}
+
+.neo-form a{
+background:#34ead6;
+color:black;
+padding:16px 36px;
+border-radius:45px;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+
+.neo-form a:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 25px rgba(52,234,214,.45);
+}
+
+.neo-newsletter label{
+font-size:14px;
+opacity:.85;
+}
+
+/* GRID */
+
+.neo-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:80px;
+}
+
+.neo-brand h3{
+color:#34ead6;
+font-size:26px;
+margin-bottom:18px;
+}
+
+.neo-grid h4{
+color:white;
+margin-bottom:18px;
+}
+
+.neo-grid a{
+display:block;
+color:#b7d1d1;
+margin-bottom:11px;
+text-decoration:none;
+transition:.3s;
+}
+
+.neo-grid a:hover{
+color:#34ead6;
+}
+
+.neo-award{
+margin-top:22px;
+opacity:.85;
+}
+
+/* BOTTOM */
+
+.neo-bottom{
+margin-top:90px;
+padding-top:25px;
+border-top:1px solid rgba(255,255,255,.12);
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.neo-bottom a{
+color:#cfe2e2;
+text-decoration:none;
+}
+
+.neo-bottom a:hover{
+color:#34ead6;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.neo-footer{
+padding:270px 35px 45px;
+}
+
+.neo-newsletter{
+padding:40px 25px;
+}
+
+.neo-grid{
+grid-template-columns:1fr;
+gap:45px;
+}
+
+.neo-form{
+flex-direction:column;
+}
+
+}
+
+</style>
